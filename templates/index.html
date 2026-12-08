@@ -1,0 +1,53 @@
+{% load static %}
+<!doctype html>
+<html lang="uz">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hujjatlardan qidiruv</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Literata:opsz,wght@7..72,400&display=swap"
+    rel="stylesheet">
+  <link rel="icon" href="{% static 'favicon.ico' %}" sizes="32x32">
+  <link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+
+<body>
+  <header><strong>Hujjatlardan qidiruv</strong><button id="theme" type="button"></button></header>
+  <div class="layout">
+    <main>
+      <h1>Kerakli joyni oʻz soʻzlaringiz bilan toping</h1>
+      <form id="form" role="search">
+        <input id="q" style="outline: none;" aria-label="Qidiruv matni" placeholder="Masalan: Rust dasturlash tilida funksiyalar " maxlength="300"
+          required>
+        <button class="primary">Qidirish</button>
+      </form>
+      <p class="note" id="status" aria-live="polite">Soʻz, ibora yoki bitta gap yozing.</p>
+      <ol id="results"></ol>
+    </main>
+    <aside>
+      <h2>Hujjatlar</h2>
+      <label class="drop" id="drop">PDF faylni tanlang yoki shu yerga tashlang
+        <input class="sr" id="files" type="file" accept="application/pdf" multiple></label>
+      <p class="note" id="docNote" aria-live="polite"></p>
+      <ul id="docs"></ul>
+    </aside>
+  </div>
+  
+  <!-- Confirmation Modal -->
+  <div id="modal" class="modal" role="dialog" aria-labelledby="modalTitle" aria-modal="true" style="display: none;">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content">
+      <h3 id="modalTitle">Hujjatni oʻchirish</h3>
+      <p id="modalText">Haqiqatan ham bu hujjatni oʻchirmoqchimisiz?</p>
+      <div class="modal-actions">
+        <button id="modalCancel" type="button">Bekor qilish</button>
+        <button id="modalConfirm" type="button" class="danger">Oʻchirish</button>
+      </div>
+    </div>
+  </div>
+</body>
+<script src="{% static 'js/main.js' %}"></script>
+</html>

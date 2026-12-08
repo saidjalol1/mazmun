@@ -1,0 +1,49 @@
+:root{--bg:#f4f6fa;--card:#fff;--ink:#172033;--mute:#556079;--line:#d9deea;--accent:#2445c9;--on:#fff;--mark:#ffe36e;--ok:#146c43;--bad:#b3261e;color-scheme:light}
+[data-theme=dark]{--bg:#0e1420;--card:#171f2f;--ink:#e8ecf6;--mute:#a5b0c8;--line:#2b364d;--accent:#9db1ff;--on:#0e1420;--mark:#6b5a12;--ok:#6fd6a2;--bad:#ff9d96;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 16px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;max-width:720px;margin:auto;padding:32px 16px}
+main{min-width:0}
+h1{font-size:clamp(1.6rem,4vw,2.25rem);line-height:1.2;text-align:center;margin-bottom:20px}
+h2{font-size:1.05rem;margin-bottom:12px}
+form{display:flex;gap:8px;padding:8px;background:var(--card);border:2px solid var(--accent);border-radius:16px}
+form input{flex:1;min-width:0;border:0;background:transparent;padding:0 10px;font-size:1.05rem}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:500}
+.note{color:var(--mute);font-size:.875rem;margin:10px 4px}
+ol,ul{list-style:none;padding:0}
+.result{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.file{font-weight:700;overflow-wrap:anywhere;flex:1 1 180px}
+.page{border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:.875rem}
+.score{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.bar{height:4px;background:var(--line);border-radius:4px;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:inherit}
+.text{font-family:Literata,Georgia,serif;line-height:1.7}
+mark{background:var(--mark);color:inherit}
+.drop{display:block;text-align:center;border:2px dashed var(--line);border-radius:14px;padding:20px;cursor:pointer}
+.drop.over,.drop:hover{border-color:var(--accent)}
+.drop:focus-within{outline:3px solid var(--accent)}
+.sr{position:absolute;opacity:0;width:1px;height:1px;}
+.doc{display:flex;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.doc div{flex:1;min-width:0;overflow-wrap:anywhere}
+.doc small{display:block;color:var(--mute)}
+.doc .ready{color:var(--ok)}.doc .pending{color:var(--mute)}.doc .training{color:var(--accent)}.doc .error{color:var(--bad)}
+.modal{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.5);animation:fadeIn 0.2s ease}
+.modal-content{position:relative;background:var(--card);border-radius:16px;padding:24px;max-width:400px;width:100%;box-shadow:0 20px 25px -5px rgba(0,0,0,0.1),0 10px 10px -5px rgba(0,0,0,0.04);animation:slideUp 0.3s ease;z-index:1001;overflow-wrap:break-word;word-wrap:break-word;word-break:break-word}
+.modal-content h3{font-size:1.25rem;margin-bottom:12px}
+.modal-content p{color:var(--mute);margin-bottom:20px;overflow-wrap:break-word;word-wrap:break-word;word-break:break-word;hyphens:auto}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end}
+.modal-actions button{min-width:100px}
+.danger{background:var(--bad);border-color:var(--bad);color:var(--on);font-weight:500}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(min-width:1380px){
+ .layout{max-width:none;grid-template-columns:300px minmax(0,720px) 300px;justify-content:center}
+ aside{grid-column:1;grid-row:1}main{grid-column:2;grid-row:1}
+}
+@media(max-width:480px){form{flex-direction:column}form input{min-height:44px}.modal-content{padding:20px}.modal-actions{flex-direction:column-reverse}.modal-actions button{width:100%}}
