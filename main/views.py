@@ -50,6 +50,9 @@ def document_list(request):
             # Process document (extract metadata)
             PDFService.process_document(document)
             
+            # Start indexing in background
+            document.index_for_search()
+            
             return JsonResponse(document.to_dict(), status=201)
             
         except Exception as e:
@@ -63,7 +66,14 @@ def document_detail(request, pk):
     """
     try:
         document = Document.objects.get(pk=pk)
+        
+        # Remove from vector index first
+        from .tasks import start_index_removal
+        start_index_removal(document.id)
+        
+        # Delete from database (also deletes file)
         document.delete()
+        
         return JsonResponse({}, status=204)
     except Document.DoesNotExist:
         return JsonResponse({'error': 'Hujjat topilmadi'}, status=404)
@@ -74,7 +84,7 @@ def document_detail(request, pk):
 @require_http_methods(["POST"])
 def search(request):
     """
-    POST: Search in documents
+    POST: Search in documents using hybrid search (Vector + BM25 + Reranking)
     Returns: List of search results
     """
     try:
@@ -84,13 +94,23 @@ def search(request):
         if not query:
             return JsonResponse({'error': 'Qidiruv matni kiritilmagan'}, status=400)
         
-        # TODO: Implement semantic search with AI
-        # For now, return empty results
-        results = []
+        # Perform hybrid search
+        from .ai.hybrid_search import HybridSearch
+        
+        searcher = HybridSearch()
+        results = searcher.search(
+            query, 
+            top_k=10,
+            use_bm25=True,          # Enable BM25 lexical search
+            use_reranker=True,      # Enable cross-encoder reranking
+            vector_weight=0.5,      # Balance between vector and BM25
+            bm25_weight=0.5,
+            min_score=20.0          # Minimum relevance threshold
+        )
         
         return JsonResponse(results, safe=False)
         
     except json.JSONDecodeError:
         return JsonResponse({'error': 'Notoʻgʻri soʻrov formati'}, status=400)
     except Exception as e:
-        return JsonResponse({'error': str(e)}, status=500)
+        return JsonResponse({'error': f'Qidiruv xatosi: {str(e)}'}, status=500)

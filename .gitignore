@@ -31,6 +31,12 @@ db.sqlite3-journal
 /media
 /static_root
 
+# ChromaDB vector database
+/chroma_db/
+
+# BM25 index
+bm25_index.pkl
+
 # IDE
 .vscode/
 .idea/

@@ -108,3 +108,11 @@ class Document(models.Model):
         self.error_message = error_msg
         self.processed_at = timezone.now()
         self.save(update_fields=['status', 'error_message', 'processed_at'])
+    
+    def index_for_search(self):
+        """
+        Index document for semantic search
+        This will be called in background after upload
+        """
+        from .tasks import start_indexing
+        return start_indexing(self.id)
